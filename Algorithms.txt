@@ -1,0 +1,65 @@
+// Test 1: Savings Goal
+FUNCTION createSavingsGoal
+    Input user_ID
+    Input target_amount
+    Input target_date
+
+    SET amountSaved = 0
+
+    STORE user_ID, target_amount, target_date, amountSaved
+
+    RETURN " Savings Goal Created Successfully "
+END FUNCTION
+
+
+// Test 2: Update Savings Progress
+FUNCTION UpdateSavings
+    Input user_ID
+    Input deposit_amount
+
+    RETRIEVE amountSaved For user_ID
+
+    amountSaved = amountSaved + deposit_amount
+
+    Update amountSaved
+
+    RETURN amountSaved
+END FUNCTION
+
+
+//Test 3: Check Savings Status
+FUNCTION CheckGoalStatus
+    Input user_ID
+
+    RETRIEVE target_amount, amountSaved
+
+    IF amountSaved >= target_amount THEN RETURN " Goal Achieved "
+    ELSE RETURN " Goal Not Achieved "
+    ENDIF
+ENDFUNCTION
+
+
+//Step 4: Check Dedline and Send Notification
+FUNCTION CheckDedline
+    Input user_ID
+
+    RETRIEVE target_date, amountSaved, target_amount
+
+    GET CurrentDate
+    DaysRemaining = target_date -  CurrentDate
+
+    IF DaysRemaining <= 5 AND amountSaved < target_amount THEN CALL SendNotification(user_ID)
+    ENDIF
+ENDFUNCTION
+
+
+//Step 5: SendNotification
+FUNCTION SendNotification(user_ID)
+    COMPOSE Message = " Your savings goal dedline is approaching. "
+
+    SEND Message TO user_ID
+
+    RETURN " Notification Sent "
+    ENDFUNCTION
+
+END
